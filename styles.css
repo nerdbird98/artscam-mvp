@@ -425,6 +425,7 @@ textarea.input{resize:vertical;min-height:96px;line-height:1.6}
 .app-footer b{color:var(--ink-soft)}
 
 /* ---------- responsive ---------- */
+.t-short{display:none}
 @media (max-width: 980px){
   .result-grid{grid-template-columns:1fr}
   .bid-layout{grid-template-columns:1fr}
