@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
   <link rel="icon" type="image/svg+xml" href="icons/seal.svg" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="styles.css?v=1" />
+  <link rel="stylesheet" href="styles.css?v=4" />
   <script>
     /* 프로토타입 QA용 런타임 오류 수집 (콘솔 에러 0건 확인) */
     window.__errors = [];
@@ -40,10 +40,10 @@
         </div>
       </div>
       <nav class="tabs" id="tabs" role="tablist" aria-label="주요 메뉴">
-        <button class="tab active" role="tab" data-tab="scan" aria-selected="true" aria-controls="panel-scan">🔍 감별 스캔</button>
-        <button class="tab" role="tab" data-tab="gallery" aria-selected="false" aria-controls="panel-gallery">🏛️ 위탁·경매 갤러리</button>
-        <button class="tab" role="tab" data-tab="db" aria-selected="false" aria-controls="panel-db">🗄️ 작가·진품명품 DB</button>
-        <button class="tab" role="tab" data-tab="expert" aria-selected="false" aria-controls="panel-expert">👨‍🏫 전문가·어드민</button>
+        <button class="tab active" role="tab" data-tab="scan" aria-selected="true" aria-controls="panel-scan">🔍 <span class="t-full">감별 스캔</span><span class="t-short">감별</span></button>
+        <button class="tab" role="tab" data-tab="gallery" aria-selected="false" aria-controls="panel-gallery">🏛️ <span class="t-full">위탁·경매 갤러리</span><span class="t-short">갤러리</span></button>
+        <button class="tab" role="tab" data-tab="db" aria-selected="false" aria-controls="panel-db">🗄️ <span class="t-full">작가·진품명품 DB</span><span class="t-short">DB</span></button>
+        <button class="tab" role="tab" data-tab="expert" aria-selected="false" aria-controls="panel-expert">👨‍🏫 <span class="t-full">전문가·어드민</span><span class="t-short">전문가</span></button>
       </nav>
     </div>
   </header>
@@ -269,7 +269,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="data.js?v=1"></script>
-  <script src="app.js?v=1"></script>
+  <script src="data.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

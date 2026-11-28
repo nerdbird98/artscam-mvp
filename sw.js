@@ -1,11 +1,11 @@
 /* 아트스캔 ArtScan — 최소 오프라인 캐시 (프로토타입) */
-const CACHE = "artscan-v1";
+const CACHE = "artscan-v4";
 const ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=1",
-  "./data.js?v=1",
-  "./app.js?v=1",
+  "./styles.css?v=4",
+  "./data.js?v=2",
+  "./app.js?v=3",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",

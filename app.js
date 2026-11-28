@@ -183,13 +183,13 @@
       // reserve format info areas
       const fb = formatBits(level, mask);
       const bit = (x, i) => ((x >>> i) & 1) !== 0;
-      for (let i = 0; i <= 5; i++) set(8, i, bit(fb, i));
-      set(8, 7, bit(fb, 6));
+      for (let i = 0; i <= 5; i++) set(i, 8, bit(fb, i));
+      set(7, 8, bit(fb, 6));
       set(8, 8, bit(fb, 7));
-      set(7, 8, bit(fb, 8));
-      for (let i = 9; i < 15; i++) set(14 - i, 8, bit(fb, i));
-      for (let i = 0; i < 8; i++) set(size - 1 - i, 8, bit(fb, i));
-      for (let i = 8; i < 15; i++) set(8, size - 15 + i, bit(fb, i));
+      set(8, 7, bit(fb, 8));
+      for (let i = 9; i < 15; i++) set(8, 14 - i, bit(fb, i));
+      for (let i = 0; i < 8; i++) set(8, size - 1 - i, bit(fb, i));
+      for (let i = 8; i < 15; i++) set(size - 15 + i, 8, bit(fb, i));
       set(size - 8, 8, true);
 
       // data placement
@@ -522,6 +522,28 @@
     return s + "</svg>";
   }
 
+  function sealDetailSVG() {
+    let s = SVG_HEAD + '<defs>' + GRAIN +
+      '<linearGradient id="pp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6efdf"/><stop offset="1" stop-color="#e9dfc8"/></linearGradient></defs>';
+    s += '<rect width="900" height="1100" fill="url(#pp)"/>';
+    for (let i = 0; i < 26; i++) {
+      s += '<rect x="' + (40 + i * 32) + '" y="0" width="1" height="1100" fill="#d8cbb0" opacity="0.25"/>';
+    }
+    s += '<g stroke="#2c4462" stroke-linecap="round" fill="none">';
+    s += '<path d="M180 640 C 250 590 300 700 350 630 C 400 560 450 690 520 620" stroke-width="9"/>';
+    s += '<path d="M200 690 C 280 660 330 730 410 690" stroke-width="6" opacity="0.85"/>';
+    s += '<path d="M560 682 h120" stroke-width="5" opacity="0.7"/>';
+    s += '</g>';
+    s += '<text x="560" y="730" font-family="monospace" font-size="30" fill="#3a4a5e">1973</text>';
+    s += '<rect x="560" y="420" width="150" height="150" rx="6" fill="#b02a24"/>';
+    s += '<rect x="574" y="434" width="122" height="122" rx="3" fill="none" stroke="#f5e6d2" stroke-width="3" opacity="0.7"/>';
+    s += '<text x="635" y="490" font-family="serif" font-size="34" fill="#f8ead6" text-anchor="middle">樹</text>';
+    s += '<text x="635" y="532" font-family="serif" font-size="34" fill="#f8ead6" text-anchor="middle">話</text>';
+    s += '<text x="120" y="960" font-family="serif" font-size="26" fill="#8a7a5c">낙관 · 서명 클로즈업 (샘플)</text>';
+    s += '<rect width="900" height="1100" filter="url(#g)"/>';
+    return s + "</svg>";
+  }
+
   function moonjarSVG() {
     let s = SVG_HEAD + '<defs>' + GRAIN +
       '<radialGradient id="mj" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#f2eee2"/><stop offset="1" stop-color="#d9D2c2"/></radialGradient></defs>';
@@ -704,7 +726,7 @@
     $("#genreHint").innerHTML = D.GENRES.painting.hint;
     state.photos = {
       front: svgURL(dotsSVG(7)),
-      seal: svgURL(dotsSVG(43))
+      seal: svgURL(sealDetailSVG())
     };
     state.artist = D.ARTISTS[0];
     state.unknown = false;
@@ -937,6 +959,7 @@
     const s = state.scan;
     if (!s) return;
     const el = $("#scanResult");
+    el.hidden = false;
     const lowConf = s.conf === "C";
     const opin = s.opinion;
 
@@ -1111,15 +1134,15 @@
       ctx.fillRect(fx, fy, fw, fh);
     }
 
-    // expert badge
+    // expert badge over the artwork
     if (s.opinion) {
       ctx.fillStyle = "#b02a24";
-      roundRect(ctx, 696, 694, 246, 42, 21);
+      roundRect(ctx, 96, 196, 246, 44, 22);
       ctx.fill();
       ctx.fillStyle = "#fff8ec";
-      ctx.font = '700 20px "Noto Sans CJK KR", sans-serif';
+      ctx.font = '700 21px "Noto Sans CJK KR", sans-serif';
       ctx.textAlign = "center";
-      ctx.fillText("전문가 소견 포함", 819, 710);
+      ctx.fillText("전문가 소견 포함", 219, 213);
       ctx.textAlign = "left";
     }
 
@@ -1168,7 +1191,7 @@
 
     // red seal stamp (rotated)
     ctx.save();
-    ctx.translate(934, 752);
+    ctx.translate(926, 722);
     ctx.rotate(-9 * Math.PI / 180);
     ctx.globalAlpha = 0.92;
     ctx.strokeStyle = "#b02a24";
@@ -1255,10 +1278,10 @@
       if (mode === "auction") {
         const st = roundTo(v * 0.6, incrementFor(v));
         const rs = Math.min(roundTo(v * 0.75, incrementFor(v)), Math.round(s.low || v));
-        calc.innerHTML = '시작가 <b>' + won(st) + '</b> (추정가 60%) · 내정가 <b>' + won(rs) +
-          '</b> (추정가 75%, 비공개) · 호가 단위 ' + wonNum(incrementFor(v)) + ' 원';
+        calc.innerHTML = '출품 추정가 <b>' + won(v) + '</b> · 시작가 <b>' + won(st) + '</b> (60%) · 내정가 <b>' + won(rs) +
+          '</b> (75%, 비공개) · 호가 단위 ' + won(incrementFor(v));
       } else {
-        calc.innerHTML = '정산 예상액 <b>' + won(Math.round(v * 0.82)) + '</b> (수수료 18% 차감, 실비 별도)';
+        calc.innerHTML = '희망가 <b>' + won(v) + '</b> 기준 · 정산 예상액 <b>' + won(Math.round(v * 0.82)) + '</b> (수수료 18% 차감, 실비 별도)';
       }
     }
     priceInput.addEventListener("input", update);
@@ -1269,8 +1292,8 @@
       const id = "L-" + Math.floor(200 + Math.random() * 700);
       const base = {
         id: id, artistId: s.artistId, artist: s.artistName,
-        title: "스캔 접수 작품", year: "", medium: D.GENRES[s.genre].short,
-        size: "-", type: mode === "auction" ? "auction" : "fixed",
+        title: "무제 (스캔 접수)", year: "", medium: D.GENRES[s.genre].short,
+        size: "", type: mode === "auction" ? "auction" : "fixed",
         price: v, estimateLow: s.low, estimateHigh: s.high,
         image: s.photos.front, verified: false, views: 0,
         opinion: s.opinion ? { expertId: s.opinion.expertId, text: s.opinion.text, adoptedAt: s.opinion.adoptedAt } : null,
@@ -1337,6 +1360,7 @@
         }
       }
       badges.push('<span class="badge cert">' + (l.verified ? "2차 검증 완료" : "검증 대기") + '</span>');
+      const metaParts = [l.year, l.medium, (l.size && l.size !== "-") ? l.size : ""].filter(Boolean);
 
       const priceBlock = l.type === "auction"
         ? '<div class="gprice"><span class="p-label">현재가 · 입찰 ' + l.bids + '회</span>' +
@@ -1357,7 +1381,7 @@
         '<div class="gbody">' +
         '<div class="gbadges">' + badges.join("") + '</div>' +
         '<h4 class="gtitle">' + esc(l.artist) + ' 《' + esc(l.title) + '》</h4>' +
-        '<p class="gmeta">' + esc([l.year, l.medium, l.size].filter(Boolean).join(" · ")) + '</p>' +
+        '<p class="gmeta">' + esc(metaParts.join(" · ")) + '</p>' +
         (l.opinion ? '<p class="eo-snippet">“' + esc(l.opinion.text) + '”</p>' : '') +
         priceBlock +
         '<div class="gfoot"><button type="button" class="btn ' + (l.type === "auction" ? "primary" : "") + '" data-open="' + l.id + '">' +
@@ -1801,6 +1825,14 @@
     });
     $("#genreHint").innerHTML = D.GENRES[state.genre].hint;
     updateScanState();
+
+    // 공유 카드 QR 유입 (#r/검증ID)
+    const hashMatch = (location.hash || "").match(/^#r\/([A-Za-z0-9-]+)$/);
+    if (hashMatch) {
+      setTimeout(function () {
+        toast("공유 카드 QR로 연결되었습니다 · 검증 ID " + hashMatch[1] + " (시연)");
+      }, 700);
+    }
 
     // PWA service worker
     if ("serviceWorker" in navigator && location.protocol !== "file:") {
