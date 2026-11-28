@@ -54,6 +54,7 @@ git push -u origin main
 gh api -X POST repos/nerdbird98/artscan-mvp/pages \
   -f 'source[branch]=main' -f 'source[path]=/'
 gh api repos/nerdbird98/artscan-mvp/pages --jq .html_url
+# 또는: ./deploy.sh
 ```
 
 배포 주소 예: `https://nerdbird98.github.io/artscan-mvp/` (반영까지 1~2분).
